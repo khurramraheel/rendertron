@@ -11,9 +11,9 @@
   "types": "build/rendertron.d.ts",
   "bin": "bin/rendertron",
   "scripts": {
-    "build": "tsc",
+    "build": "node init && tsc",
     "prepack": "npm run build",
-    "start": "node build/rendertron.js",
+    "start": "node init && node build/rendertron.js",
     "format": "npm run format:eslint && npm run format:prettier",
     "format:eslint": "npm run lint -- --fix",
     "format:prettier": "prettier \"**/*.{html,js,json,md,ts}\" --ignore-path .gitignore --write",
@@ -21,7 +21,7 @@
     "monitor": "nodemon",
     "monitor-inspect": "nodemon --inspect src/main.js",
     "test": "(cd test-resources && npm install) && npm run build && ava build/test/app-test.js --timeout 5s",
-    "start-emulator": "(gcloud beta emulators datastore start --no-store-on-disk --project emulator-project --host-port localhost:8380 &) 2>&1 | grep -m1 'now running'",
+    "start-emulator": "node init && (gcloud beta emulators datastore start --no-store-on-disk --project emulator-project --host-port localhost:8380 &) 2>&1 | grep -m1 'now running'",
     "test-cache": "npm run build && npm run start-emulator && $(gcloud beta emulators datastore env-init) && export GCLOUD_PROJECT=emulator-project && ava build/test/*-cache-test.js"
   },
   "files": [
@@ -42,6 +42,7 @@
     "koa-route": "^3.2.0",
     "koa-send": "^5.0.1",
     "koa-static": "^5.0.0",
+    "node-fetch": "^3.3.2",
     "performance-now": "^2.1.0",
     "puppeteer": "^10.0.0",
     "semver": "^7.3.4"

@@ -8,7 +8,7 @@
   "main": "build/middleware.js",
   "types": "build/middleware.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "node init && tsc",
     "prepack": "npm run build",
     "test": "npm run build && ava build/*/*-test.js"
   },
